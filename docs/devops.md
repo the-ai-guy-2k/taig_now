@@ -35,3 +35,6 @@ Rollback evidence: staging and production jobs always write and upload rollback 
 
 ## Persistence (Dec 26, 2026)
 Small SQLite DB via Node built-in `node:sqlite`, path `TAIG_NOW_DB` or `data/taig-now.sqlite`. Whole durable store (users, requests/decisions/next actions, notifications, Books, audit; not sessions) saved on audit/notify mutations. Backup: copy DB file while service stopped or use SQLite backup; rollback: stop service, restore DB backup + previous server.js, restart, verify `/health` persistence sqlite and Books who-owes. DB files gitignored, never commit records/secrets.
+
+## Build governance (Tee, Dec 26, 2026)
+Use external AI/compute services and their credits where possible. GitHub Actions runs testing/CI feature suites. Save Muse credits for operator work: intent, decisions, verification, coordination. Tim browser is for screenshots/eyeball proof, not routine test execution.
