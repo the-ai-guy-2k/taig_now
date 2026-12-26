@@ -42,3 +42,5 @@ No live deployment, no Drippy change, no client outreach, and no public launch o
 
 ## TAIG Books Tests
 `test/books.test.js` proves module registry, scheduler stub, Books summary math, who owes, overdue, upcoming bills, profit per job, create customer/job/invoice/payment/expense flow, receipt creation, audit entry, and requester role guard.
+
+Persistence test: spawn server with temp SQLite DB, create+approve request, kill, restart same DB, verify approved status/next action survives.

@@ -2,11 +2,13 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { DatabaseSync } = require('node:sqlite');
 const { modules } = require('./modules/registry');
 const { seedBooks, enrichInvoices, profitPerJob, booksSummary } = require('./modules/taig-books');
 
 const PORT = Number(process.env.PORT || 4177);
 const PUBLIC = path.join(__dirname, 'public');
+const DB_PATH = process.env.TAIG_NOW_DB || path.join(__dirname, 'data', 'taig-now.sqlite');
 
 function hashPassword(password, salt) {
   return crypto.createHash('sha256').update(`${salt}:${password}`).digest('hex');
@@ -36,7 +38,23 @@ function seedStore() {
     sessions: new Map()
   };
 }
-let store = seedStore();
+if (DB_PATH !== ':memory:') fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+const db = new DatabaseSync(DB_PATH);
+db.exec('CREATE TABLE IF NOT EXISTS kv_store (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)');
+function persistStore() {
+  const { sessions, ...durable } = store;
+  db.prepare('INSERT INTO kv_store(key,value,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at')
+    .run('store', JSON.stringify(durable), new Date().toISOString());
+}
+function loadStore() {
+  const row = db.prepare('SELECT value FROM kv_store WHERE key=?').get('store');
+  if (row) { const parsed = JSON.parse(row.value); parsed.sessions = new Map(); return parsed; }
+  const seeded = seedStore(); seeded.sessions = new Map();
+  const { sessions, ...durable } = seeded;
+  db.prepare('INSERT INTO kv_store(key,value,updated_at) VALUES(?,?,?)').run('store', JSON.stringify(durable), new Date().toISOString());
+  return seeded;
+}
+let store = loadStore();
 
 function publicUser(u) { return { id: u.id, name: u.name, email: u.email, role: u.role }; }
 function send(res, status, body, type = 'application/json') {
@@ -59,10 +77,10 @@ function auth(req) {
   return store.users.find(u => u.id === userId) || null;
 }
 function audit(actorId, action, requestId, detail) {
-  store.audit.unshift({ id: `audit-${crypto.randomUUID()}`, at: new Date().toISOString(), actorId, action, requestId, detail });
+  store.audit.unshift({ id: `audit-${crypto.randomUUID()}`, at: new Date().toISOString(), actorId, action, requestId, detail }); persistStore();
 }
 function notify(userId, requestId, message) {
-  store.notifications.unshift({ id: `note-${crypto.randomUUID()}`, at: new Date().toISOString(), userId, requestId, message, read: false });
+  store.notifications.unshift({ id: `note-${crypto.randomUUID()}`, at: new Date().toISOString(), userId, requestId, message, read: false }); persistStore();
 }
 function canSee(user, request) { return user.role === 'approver' || request.requesterId === user.id; }
 
@@ -158,7 +176,7 @@ async function handleBooks(req, res, url, current) {
 }
 
 async function handleApi(req, res, url) {
-  if (url.pathname === '/health') return send(res, 200, { ok: true, service: 'taig-now', version: '0.1.0' });
+  if (url.pathname === '/health') return send(res, 200, { ok: true, service: 'taig-now', version: '0.1.0', persistence: 'sqlite', db: path.basename(DB_PATH) });
   if (url.pathname === '/api/login' && req.method === 'POST') {
     const body = await readJson(req);
     const found = store.users.find(u => u.email === String(body.email || '').toLowerCase());

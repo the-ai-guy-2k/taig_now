@@ -32,3 +32,6 @@ Staging job: runs after verify only on manual staging dispatch, or on `main` pus
 Production job: manual dispatch only, `main` only, after verify, GitHub environment `production` approval gate, repository variable `TAIG_NOW_PRODUCTION_URL`, and secrets `TAIG_NOW_PRODUCTION_HOST`, `TAIG_NOW_PRODUCTION_USER`, `TAIG_NOW_PRODUCTION_SSH_KEY`. Merge to `main` alone does not deploy production.
 
 Rollback evidence: staging and production jobs always write and upload rollback evidence with target, commit SHA, ref, run ID, timestamp, and rollback instruction: redeploy previous known-good artifact or revert merge commit, health-check, record result.
+
+## Persistence (Dec 26, 2026)
+Small SQLite DB via Node built-in `node:sqlite`, path `TAIG_NOW_DB` or `data/taig-now.sqlite`. Whole durable store (users, requests/decisions/next actions, notifications, Books, audit; not sessions) saved on audit/notify mutations. Backup: copy DB file while service stopped or use SQLite backup; rollback: stop service, restore DB backup + previous server.js, restart, verify `/health` persistence sqlite and Books who-owes. DB files gitignored, never commit records/secrets.

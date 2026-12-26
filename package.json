@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/*.test.js",
+    "test": "TAIG_NOW_DB=:memory: node --test test/*.test.js",
     "seed": "node scripts/seed.js",
     "lint": "node scripts/lint.js",
     "security": "node scripts/security-check.js",
