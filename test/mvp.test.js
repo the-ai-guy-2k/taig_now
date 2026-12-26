@@ -43,6 +43,8 @@ test('MVP salesperson email approval end to end', async () => {
   const approved = await call(`/api/requests/${id}/decide`, { token: tee, method: 'POST', body: { decision: 'approve', note: 'Send it' } });
   assert.equal(approved.status, 200);
   assert.equal(approved.data.request.status, 'approved');
+  assert.match(approved.data.decision.stamp, /APPROVED by Tee/);
+  assert.match(approved.data.nextAction.title, /Await payment \/ print order next week; swap real WhatsApp QR before print/);
 
   const decision = await call(`/api/requests/${id}/decision`, { token: sales });
   assert.equal(decision.data.status, 'approved');

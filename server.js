@@ -221,7 +221,7 @@ async function handleApi(req, res, url) {
     if (!request || !canSee(current, request)) return send(res, 404, { error: 'Request not found' });
     if (!match[2] && req.method === 'GET') return send(res, 200, { request });
     if (match[2] === 'decision' && req.method === 'GET') {
-      return send(res, 200, { requestId: request.id, status: request.status, version: request.version, decision: request.decision });
+      return send(res, 200, { requestId: request.id, status: request.status, version: request.version, decision: request.decision, nextAction: request.nextAction || null });
     }
     if (match[2] === 'decide' && req.method === 'POST') {
       if (current.role !== 'approver') return send(res, 403, { error: 'Approver only' });
@@ -231,10 +231,17 @@ async function handleApi(req, res, url) {
       if (!map[body.decision]) return send(res, 400, { error: 'Decision must be approve, reject, or request_changes' });
       request.status = map[body.decision];
       request.updatedAt = new Date().toISOString();
-      request.decision = { decision: body.decision, status: request.status, note: String(body.note || ''), actorId: current.id, actorName: current.name, version: request.version, at: request.updatedAt };
-      audit(current.id, `request.${request.status}`, request.id, `${current.name} marked ${request.title} ${request.status} at version ${request.version}`);
-      notify(request.requesterId, request.id, `Decision returned: ${request.title} is ${request.status.replace('_', ' ')}`);
-      return send(res, 200, { request, decision: request.decision });
+      request.decision = { decision: body.decision, status: request.status, note: String(body.note || ''), actorId: current.id, actorName: current.name, version: request.version, at: request.updatedAt, stamp: `${request.status.toUpperCase()} by ${current.name} · v${request.version} · ${request.updatedAt}` };
+      const mitchel = /mitchel/i.test(`${request.title} ${request.body}`);
+      request.nextAction = body.decision === 'approve'
+        ? { title: mitchel ? 'Await payment / print order next week; swap real WhatsApp QR before print' : 'Requester Muse may send the approved exact version', owner: mitchel ? 'Tee' : 'Requester Muse', status: 'open', createdAt: request.updatedAt, externalSend: false }
+        : body.decision === 'reject'
+          ? { title: 'Do not send; revise or close with reason', owner: 'Requester', status: 'open', createdAt: request.updatedAt, externalSend: false }
+          : { title: 'Revise full body and resubmit as a new version', owner: 'Requester', status: 'open', createdAt: request.updatedAt, externalSend: false };
+      audit(current.id, `request.${request.status}`, request.id, `${request.decision.stamp}. Next action: ${request.nextAction.title}`);
+      notify(request.requesterId, request.id, `Decision returned: ${request.title} is ${request.status.replace('_', ' ')}. Next: ${request.nextAction.title}`);
+      notify(current.id, request.id, `Next action created: ${request.nextAction.title}`);
+      return send(res, 200, { request, decision: request.decision, nextAction: request.nextAction });
     }
   }
   if (url.pathname === '/api/notifications') {

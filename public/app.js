@@ -25,7 +25,8 @@ function renderDetail() {
   $('detail').innerHTML = `<span class="status ${selected.status}">${esc(selected.status.replace('_',' '))}</span>
     <h3>${esc(selected.title)}</h3><p class="meta">${esc(selected.business)} · To ${esc(selected.recipient)} · Version ${selected.version}</p>
     <p><strong>Subject:</strong> ${esc(selected.subject)}</p><h4>Full exact body</h4><pre>${esc(selected.body)}</pre>
-    ${selected.decision ? `<p class="meta">Decision: ${esc(selected.decision.status)} by ${esc(selected.decision.actorName)} at ${new Date(selected.decision.at).toLocaleString()} ${selected.decision.note ? '· ' + esc(selected.decision.note) : ''}</p>` : ''}
+    ${selected.decision ? `<div class="decision-stamp"><strong>${esc(selected.decision.stamp || selected.decision.status)}</strong>${selected.decision.note ? `<p>${esc(selected.decision.note)}</p>` : ''}</div>` : ''}
+    ${selected.nextAction ? `<div class="next-action"><span>Next action</span><strong>${esc(selected.nextAction.title)}</strong><small>Owner: ${esc(selected.nextAction.owner)} · Status: ${esc(selected.nextAction.status)} · No external send/print/spend</small></div>` : ''}
     ${canDecide ? `<label>Decision note<input id="decisionNote" placeholder="Optional note"></label><div class="actions">
       <button class="approve" onclick="decide('approve')">Approve</button><button class="reject" onclick="decide('reject')">Reject</button>
       <button class="changes" onclick="decide('request_changes')">Request changes</button></div>` : ''}`;

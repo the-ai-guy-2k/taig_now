@@ -136,3 +136,6 @@ h2{font-size:30px;margin:4px 0 18px;color:var(--navy)}
   .tabs button .icon{width:21px;height:21px}
   .tabs button.active{color:var(--cyan);background:#e0eff6;font-weight:800}
 }
+
+.decision-stamp{margin:16px 0;padding:14px 16px;border-radius:16px;background:#dcf5e7;border:1px solid #9fd8b4;color:#116b3a}.decision-stamp p{margin:6px 0 0}
+.next-action{display:grid;gap:5px;margin:14px 0;padding:16px;border-radius:16px;background:#fff7df;border:1px solid #ecd28a;color:#10233c}.next-action span{color:#9a6b12;font-weight:850;text-transform:uppercase;letter-spacing:.08em;font-size:12px}.next-action small{color:#64798e}
