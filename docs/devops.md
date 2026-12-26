@@ -1,6 +1,6 @@
 # DevOps Route
 
-Repository: own regular public `the-ai-guy-2k/taig_now`, created by Tee Dec 25, 2026. Feature branch and pull request into `main`; no direct-to-main MVP merge, no secrets or private operator data in Git.
+Repository: own regular public `the-ai-guy-2k/taig_now`. Tee corrected Dec 25, 2026: create TAIG NOW its own public repo, not private and not inside `taig_nope_portal`. Feature branch and pull request into `main`; no direct-to-main, no secrets or private operator data in Git.
 
 Route:
 1. Work on short-lived feature branches.
@@ -19,3 +19,16 @@ npm start
 ```
 
 Default local port: 4177.
+
+## GitHub Actions CI/CD
+Workflow: `.github/workflows/ci.yml` in own public repo `the-ai-guy-2k/taig_now`.
+
+Triggers: pull requests, pushes to `main` and `feature/**`, and manual `workflow_dispatch` for gated staging or production deploy.
+
+Verify job: checkout, Node 22, install, lint (`npm run lint`), security pattern check (`npm run security`), tests (`npm test`), build artifact (`npm run build`), upload `dist/taig-now.tar.gz`.
+
+Staging job: runs after verify only on manual staging dispatch, or on `main` push when repository variable `TAIG_NOW_STAGING_ENABLED=true`. It uses GitHub environment `staging`, repository variable `TAIG_NOW_STAGING_URL`, and secrets `TAIG_NOW_STAGING_HOST`, `TAIG_NOW_STAGING_USER`, `TAIG_NOW_STAGING_SSH_KEY`. No secret values live in the repo.
+
+Production job: manual dispatch only, `main` only, after verify, GitHub environment `production` approval gate, repository variable `TAIG_NOW_PRODUCTION_URL`, and secrets `TAIG_NOW_PRODUCTION_HOST`, `TAIG_NOW_PRODUCTION_USER`, `TAIG_NOW_PRODUCTION_SSH_KEY`. Merge to `main` alone does not deploy production.
+
+Rollback evidence: staging and production jobs always write and upload rollback evidence with target, commit SHA, ref, run ID, timestamp, and rollback instruction: redeploy previous known-good artifact or revert merge commit, health-check, record result.

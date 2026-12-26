@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAIG NOW</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<section id="login" class="login card">
+  <p class="eyebrow">TAIG NOW · Version 1</p><h1>Business front desk</h1>
+  <p>Core approvals plus modules under one umbrella. First module: TAIG Books money and jobs spine.</p>
+  <label>Email<input id="email" value="tee@taig.local"></label>
+  <label>Password<input id="password" type="password" value="tee-demo-only"></label>
+  <button id="loginBtn">Sign in</button><p class="hint">Local staging demo users are documented in README.</p><p id="loginError" class="error"></p>
+</section>
+<div id="app" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark">T</span><div><strong>TAIG NOW</strong><small id="who"></small></div></div>
+    <nav>
+      <button data-view="home" class="nav active">Business First</button>
+      <button data-view="requests" class="nav">Requests</button>
+      <button data-view="new" class="nav">New Request</button>
+      <button data-view="modules" class="nav">Modules</button>
+      <button data-view="books" class="nav">TAIG Books</button>
+      <button data-view="archive" class="nav">Archive</button>
+      <button data-view="notifications" class="nav">Notifications</button>
+      <button data-view="audit" class="nav">Audit</button>
+    </nav><button id="logout" class="ghost">Sign out</button>
+  </aside>
+  <main>
+    <section data-panel="home" class="panel active">
+      <p class="eyebrow">Business First</p><h2>What needs Tee?</h2>
+      <div class="grid">
+        <article class="card biz"><span>TAIG ITS</span><strong id="itsCount">0 waiting</strong><p>Relevant emails and approval requests.</p></article>
+        <article class="card biz"><span>TAIG2K</span><strong>Per-build info</strong><p>Build views arrive after the approval win.</p></article>
+        <article class="card biz"><span>The Hive</span><strong>THC content</strong><p>Hive view arrives after the approval win.</p></article>
+      </div><div id="homeRequests"></div>
+    </section>
+    <section data-panel="requests" class="panel"><h2>Requests</h2><div class="split"><div id="requestList" class="list"></div><article id="detail" class="card detail">Select a request.</article></div></section>
+    <section data-panel="new" class="panel"><h2>New email approval request</h2><form id="newForm" class="card form">
+      <label>Business<select id="business"><option>TAIG ITS</option><option>TAIG2K</option><option>The Hive</option></select></label>
+      <label>Title<input id="title" required placeholder="Approve follow-up email"></label>
+      <label>Recipient<input id="recipient" required placeholder="client@example.com"></label>
+      <label>Subject<input id="subject" required></label>
+      <label>Full exact email body<textarea id="body" rows="10" required></textarea></label>
+      <button>Submit for approval</button><p id="newStatus"></p></form></section>
+    <section data-panel="modules" class="panel"><p class="eyebrow">TAIG NOW umbrella</p><h2>Modules</h2><div id="moduleList" class="grid"></div><article class="card"><h3>Scheduler stub</h3><div id="schedulerStub">Loading planned jobs…</div></article></section>
+    <section data-panel="books" class="panel"><p class="eyebrow">First module · demo data</p><h2>TAIG Books</h2>
+      <div id="booksSummary" class="grid"></div>
+      <div class="split"><article class="card"><h3>Who owes money</h3><div id="whoOwes" class="list"></div></article>
+      <article class="card"><h3>Bills / payments coming</h3><div id="upcomingBills" class="list"></div></article></div>
+      <article class="card section-gap"><h3>Profit per job</h3><div id="profitJobs" class="list"></div></article>
+      <div class="split section-gap"><article class="card"><h3>Invoices</h3><div id="booksInvoices" class="list"></div></article>
+      <article class="card"><h3>Payments & expenses</h3><div id="booksMoney" class="list"></div></article></div>
+    </section>
+    <section data-panel="archive" class="panel"><h2>Archive</h2><input id="search" placeholder="Search title, recipient, subject, body, status"><div id="archiveList" class="list"></div></section>
+    <section data-panel="notifications" class="panel"><h2>Notifications</h2><div id="notes" class="list"></div></section>
+    <section data-panel="audit" class="panel"><h2>Audit proof</h2><div id="auditList" class="list"></div></section>
+  </main>
+  <nav class="tabs">
+    <button data-view="home" class="nav active">Home</button><button data-view="requests" class="nav">Requests</button>
+    <button data-view="new" class="nav">New</button><button data-view="modules" class="nav">Modules</button>
+      <button data-view="books" class="nav">TAIG Books</button>
+      <button data-view="archive" class="nav">Archive</button><button data-view="notifications" class="nav">Alerts</button>
+  </nav>
+</div>
+<script src="/app.js"></script></body></html>

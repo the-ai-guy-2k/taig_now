@@ -15,3 +15,9 @@ Approver flow:
 2. Open waiting requests.
 3. Read the full exact body.
 4. Approve, reject, or request changes with an optional note.
+
+## What Operators See
+Operators do not deploy code. They see TAIG NOW views, functions, requests, approvals, status, archive, and notifications. Code changes arrive only after pull request CI, staging proof, and production approval.
+
+## Modules for Operators
+Operators open Modules to see what is active, stubbed, or planned. TAIG Books shows who owes money, upcoming bills, invoices, payments, expenses, and profit per job for approver role.
