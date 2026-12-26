@@ -1,8 +1,13 @@
-import json,urllib.request
+import json,time,urllib.request
 base='https://taigtsp.duckdns.org/taig-now'
 def call(p,m='GET',t=None,b=None):
- req=urllib.request.Request(base+p,method=m,data=json.dumps(b).encode() if b else None,headers={'Content-Type':'application/json',**( {'Authorization':'Bearer '+t} if t else {})})
- with urllib.request.urlopen(req) as r:return json.load(r)
+ req=urllib.request.Request(base+p,method=m,data=json.dumps(b).encode() if b else None,headers={'Content-Type':'application/json','Connection':'close',**( {'Authorization':'Bearer '+t} if t else {})})
+ for attempt in range(5):
+  try:
+   with urllib.request.urlopen(req) as r:return json.load(r)
+  except Exception:
+   if attempt==4:raise
+   time.sleep(1)
 tee=call('/api/login','POST',b={'email':'tee@taig.local','password':'tee-demo-only'});sales=call('/api/login','POST',b={'email':'sales@taig.local','password':'sales-demo-only'});tok=tee['token']
 def customer(name):
  cs=call('/api/modules/taig-books/customers',t=tok)['customers'];c=next((x for x in cs if x['name']==name),None)
