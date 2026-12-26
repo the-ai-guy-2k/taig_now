@@ -38,7 +38,7 @@
       <button data-view="home" class="nav"><svg class="icon"><use href="#i-eye"/></svg>Views</button>
       <button data-view="modules" class="nav"><svg class="icon"><use href="#i-gear"/></svg>Functions</button>
       <div class="nav-sep"></div>
-      <button data-view="archive" class="nav"><svg class="icon"><use href="#i-cal"/></svg>Calendar</button>
+      <button data-view="calendar" class="nav"><svg class="icon"><use href="#i-cal"/></svg>Calendar</button>
       <button data-view="modules" class="nav"><svg class="icon"><use href="#i-list"/></svg>Some of ServiceNow Views</button>
       <button data-view="requests" class="nav"><svg class="icon"><use href="#i-branch"/></svg>TAIG ITS</button>
       <button data-view="books" class="nav"><svg class="icon"><use href="#i-db"/></svg>TAIG2K</button>
@@ -86,7 +86,7 @@
         <button class="biz-row" onclick="show('notifications')"><span class="vc-ic"><svg class="icon"><use href="#i-hex"/></svg></span><span class="biz-text"><strong>The Hive</strong><small>View THC Content Here</small></span><span class="chev">›</span></button>
       </div>
       <div class="mini-tiles">
-        <button class="mini" onclick="show('archive')"><svg class="icon cyan-ic"><use href="#i-cal"/></svg> Calendar <span class="chev">›</span></button>
+        <button class="mini" onclick="show('calendar')"><svg class="icon cyan-ic"><use href="#i-cal"/></svg> Calendar <span class="chev">›</span></button>
         <button class="mini" onclick="show('modules')"><svg class="icon cyan-ic"><use href="#i-list"/></svg> Some of<br>ServiceNow Views <span class="chev">›</span></button>
       </div>
       <button class="docs-bar" onclick="show('archive')"><span class="docs-ic"><svg class="icon"><use href="#i-doc"/></svg></span><span class="biz-text"><strong>View Docs of Builds</strong><small>Diagrams · Readme<span class="docs-extra"> · Instructions and Manual · Marketing and Promotional Info</span></small></span><span class="chev">›</span></button>
@@ -114,6 +114,7 @@
       <div class="split section-gap"><article class="card"><h3>Invoices</h3><div id="booksInvoices" class="list"></div></article>
       <article class="card"><h3>Payments &amp; expenses</h3><div id="booksMoney" class="list"></div></article></div>
     </section>
+    <section data-panel="calendar" class="panel"><p class="eyebrow">Views · Calendar</p><h2>Calendar</h2><p class="meta" id="calendarCounts">Loading…</p><div id="calendarList" class="list section-gap"></div></section>
     <section data-panel="archive" class="panel"><p class="eyebrow">Views · Archive</p><h2>Archive</h2><input id="search" placeholder="Search title, recipient, subject, body, status"><div id="archiveList" class="list section-gap"></div></section>
     <section data-panel="notifications" class="panel"><p class="eyebrow">Views · Alerts</p><h2>Notifications</h2><div id="notes" class="list"></div></section>
     <section data-panel="audit" class="panel"><p class="eyebrow">Functions · Proof</p><h2>Audit proof</h2><div id="auditList" class="list"></div></section>
@@ -121,7 +122,7 @@
   <nav class="tabs">
     <button data-view="home" class="nav active"><svg class="icon"><use href="#i-eye"/></svg>Views</button>
     <button data-view="modules" class="nav"><svg class="icon"><use href="#i-gear"/></svg>Functions</button>
-    <button data-view="archive" class="nav"><svg class="icon"><use href="#i-cal"/></svg>Calendar</button>
+    <button data-view="calendar" class="nav"><svg class="icon"><use href="#i-cal"/></svg>Calendar</button>
     <button data-view="books" class="nav"><svg class="icon"><use href="#i-building"/></svg>Businesses</button>
   </nav>
 </div>

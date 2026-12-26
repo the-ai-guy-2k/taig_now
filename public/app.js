@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('taigNowToken') || '';
-let me = null, requests = [], selected = null, modules = [], books = null;
+let me = null, requests = [], selected = null, modules = [], books = null, calendarEvents = [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const basePath = location.pathname.endsWith('/') ? location.pathname : location.pathname.replace(/[^/]*$/, '');
 async function api(path, options = {}) {
@@ -64,6 +64,12 @@ function renderBooks() {
   $('booksMoney').innerHTML = [...(books.payments || []).map(p => `<div class="item"><strong>Payment ${money(p.amountCents)}</strong><small>${esc(p.method)} · ${esc(p.receivedAt)}</small></div>`),
     ...(books.expenses || []).map(e => `<div class="item"><strong>Expense ${money(e.amountCents)} · ${esc(e.vendor)}</strong><small>${esc(e.category)} · ${esc(e.spentAt)} · receipt ${esc(e.receiptId)}</small></div>`)].join('');
 }
+function renderCalendar(){
+  const trusted=calendarEvents.filter(e=>e.status==='trusted'), cand=calendarEvents.filter(e=>e.status==='candidate');
+  $('calendarCounts').textContent=`${trusted.length} trusted · ${cand.length} candidate needing second gate · Outlook primary, email/text/convo labeled`;
+  $('calendarList').innerHTML=calendarEvents.filter(e=>e.status!=='rejected').map(e=>`<div class="item"><span class="status ${e.status==='trusted'?'approved':'pending'}">${esc(e.status)}</span><h3>${esc(e.title)}</h3><p>${esc(e.allDay?e.start.slice(0,10):new Date(e.start).toLocaleString())}${e.location?' · '+esc(e.location):''}</p><small>Source: ${esc(e.source)}${e.note?' · '+esc(e.note):''}</small>${e.status==='candidate'&&me.role==='approver'?`<div class="actions"><button class="approve" onclick="decideCalendar('${e.id}','approve')">Approve trusted</button><button class="reject" onclick="decideCalendar('${e.id}','reject')">Reject</button></div>`:''}</div>`).join('')||'<p>No calendar events.</p>';
+}
+window.decideCalendar=async(id,decision)=>{await api(`/api/calendar/${id}/decide`,{method:'POST',body:JSON.stringify({decision})});await load();show('calendar');};
 async function load() {
   requests = (await api('/api/requests')).requests;
   if (selected) selected = requests.find(r => r.id === selected.id) || selected;
@@ -87,6 +93,7 @@ async function load() {
     books.expenses = (await api('/api/modules/taig-books/expenses')).expenses;
   }
   renderBooks();
+  calendarEvents=(await api('/api/calendar')).events; renderCalendar();
   renderDetail();
 }
 $('loginBtn').onclick = async () => {

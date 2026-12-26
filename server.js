@@ -32,7 +32,7 @@ function seedStore() {
       requesterId: 'sales', status: 'pending', version: 1,
       createdAt: now, updatedAt: now, decision: null
     }],
-    notifications: [],
+    notifications: [], calendar: [],
     books: seedBooks(),
     audit: [{ id: 'audit-seed', at: now, actorId: 'system', action: 'seed.created', requestId: 'req-seed-1', detail: 'API-seeded staging data created' }],
     sessions: new Map()
@@ -48,7 +48,7 @@ function persistStore() {
 }
 function loadStore() {
   const row = db.prepare('SELECT value FROM kv_store WHERE key=?').get('store');
-  if (row) { const parsed = JSON.parse(row.value); parsed.sessions = new Map(); return parsed; }
+  if (row) { const parsed = JSON.parse(row.value); parsed.sessions = new Map(); parsed.calendar = parsed.calendar || []; return parsed; }
   const seeded = seedStore(); seeded.sessions = new Map();
   const { sessions, ...durable } = seeded;
   db.prepare('INSERT INTO kv_store(key,value,updated_at) VALUES(?,?,?)').run('store', JSON.stringify(durable), new Date().toISOString());
@@ -261,6 +261,33 @@ async function handleApi(req, res, url) {
       notify(current.id, request.id, `Next action created: ${request.nextAction.title}`);
       return send(res, 200, { request, decision: request.decision, nextAction: request.nextAction });
     }
+  }
+  if (url.pathname === '/api/calendar' && req.method === 'GET') {
+    const rows = [...(store.calendar || [])].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+    return send(res, 200, { events: rows, counts: { total: rows.length, trusted: rows.filter(e=>e.status==='trusted').length, candidate: rows.filter(e=>e.status==='candidate').length } });
+  }
+  if (url.pathname === '/api/calendar/import' && req.method === 'POST') {
+    if (current.role !== 'approver') return send(res, 403, { error: 'Approver only' });
+    const body = await readJson(req); const incoming = Array.isArray(body.events) ? body.events : [];
+    let added=0, updated=0;
+    for (const e of incoming) {
+      if (!e.title || !e.start) continue;
+      const key = e.sourceId || `${e.source||'manual'}:${e.title}:${e.start}`;
+      const row = { id: `cal-${crypto.createHash('sha256').update(key).digest('hex').slice(0,16)}`, sourceId:key, title:String(e.title), start:String(e.start), end:String(e.end||e.start), allDay:!!e.allDay, location:String(e.location||''), source:String(e.source||'manual'), status:e.status==='candidate'?'candidate':'trusted', note:String(e.note||''), updatedAt:new Date().toISOString() };
+      const ix=(store.calendar||[]).findIndex(x=>x.sourceId===key);
+      if (ix>=0){store.calendar[ix]={...store.calendar[ix],...row,id:store.calendar[ix].id};updated++;}else{store.calendar.push(row);added++;}
+    }
+    audit(current.id,'calendar.import',null,`Calendar import added ${added}, updated ${updated}`);
+    return send(res,200,{ok:true,added,updated,total:store.calendar.length});
+  }
+  const calMatch = url.pathname.match(/^\/api\/calendar\/([^/]+)\/decide$/);
+  if (calMatch && req.method === 'POST') {
+    if (current.role !== 'approver') return send(res, 403, { error: 'Approver only' });
+    const ev=(store.calendar||[]).find(x=>x.id===decodeURIComponent(calMatch[1])); if(!ev) return send(res,404,{error:'Event not found'});
+    const body=await readJson(req); ev.status=body.decision==='approve'?'trusted':'rejected'; ev.decision={decision:body.decision,by:current.name,at:new Date().toISOString(),stamp:`${ev.status.toUpperCase()} by ${current.name}`};
+    audit(current.id,`calendar.${ev.status}`,ev.id,`${ev.decision.stamp}: ${ev.title}`);
+    notify(current.id,ev.id,`Calendar ${ev.status}: ${ev.title}`);
+    return send(res,200,{event:ev});
   }
   if (url.pathname === '/api/notifications') {
     return send(res, 200, { notifications: store.notifications.filter(n => n.userId === current.id) });
