@@ -234,7 +234,7 @@ async function handleApi(req, res, url) {
       request.decision = { decision: body.decision, status: request.status, note: String(body.note || ''), actorId: current.id, actorName: current.name, version: request.version, at: request.updatedAt, stamp: `${request.status.toUpperCase()} by ${current.name} · v${request.version} · ${request.updatedAt}` };
       const mitchel = /mitchel/i.test(`${request.title} ${request.body}`);
       request.nextAction = body.decision === 'approve'
-        ? { title: mitchel ? 'Await payment / print order next week; swap real WhatsApp QR before print' : 'Requester Muse may send the approved exact version', owner: mitchel ? 'Tee' : 'Requester Muse', status: 'open', createdAt: request.updatedAt, externalSend: false }
+        ? { title: mitchel ? 'Await payment / print order next week; swap real WhatsApp QR before print' : request.recipient === 'internal-record' ? 'Record approved; verify flagged items and review monthly' : 'Requester Muse may send the approved exact version', owner: mitchel || request.recipient === 'internal-record' ? 'Tee' : 'Requester Muse', status: 'open', createdAt: request.updatedAt, externalSend: false }
         : body.decision === 'reject'
           ? { title: 'Do not send; revise or close with reason', owner: 'Requester', status: 'open', createdAt: request.updatedAt, externalSend: false }
           : { title: 'Revise full body and resubmit as a new version', owner: 'Requester', status: 'open', createdAt: request.updatedAt, externalSend: false };
