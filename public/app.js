@@ -21,7 +21,7 @@ function requestCard(r) {
 window.selectRequest = id => { selected = requests.find(r => r.id === id); renderDetail(); show('requests'); };
 function renderDetail() {
   if (!selected) return;
-  const canDecide = me.role === 'approver' && selected.requesterId !== me.id;
+  const canDecide = me.role === 'approver' && selected.requesterId !== me.id && selected.status === 'pending';
   $('detail').innerHTML = `<span class="status ${selected.status}">${esc(selected.status.replace('_',' '))}</span>
     <h3>${esc(selected.title)}</h3><p class="meta">${esc(selected.business)} · To ${esc(selected.recipient)} · Version ${selected.version}</p>
     <p><strong>Subject:</strong> ${esc(selected.subject)}</p><h4>Full exact body</h4><pre>${esc(selected.body)}</pre>
