@@ -2,8 +2,9 @@ const $ = id => document.getElementById(id);
 let token = localStorage.getItem('taigNowToken') || '';
 let me = null, requests = [], selected = null, modules = [], books = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const basePath = location.pathname.endsWith('/') ? location.pathname : location.pathname.replace(/[^/]*$/, '');
 async function api(path, options = {}) {
-  const res = await fetch(path, { ...options, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(options.headers || {}) } });
+  const res = await fetch(basePath + path.replace(/^\//, ''), { ...options, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(options.headers || {}) } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Request failed');
   return data;
@@ -89,7 +90,7 @@ async function load() {
 }
 $('loginBtn').onclick = async () => {
   try {
-    const data = await fetch('/api/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: $('email').value, password: $('password').value }) }).then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.error); return d; });
+    const data = await fetch(basePath + 'api/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: $('email').value, password: $('password').value }) }).then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.error); return d; });
     token = data.token; me = data.user; localStorage.setItem('taigNowToken', token);
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('who').textContent = `${me.name} · ${me.role}`; await load();
   } catch (e) { $('loginError').textContent = e.message; }
