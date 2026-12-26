@@ -1,0 +1,15 @@
+{
+  "name": "taig-now",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TAIG NOW private operational front desk MVP",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
