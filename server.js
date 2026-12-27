@@ -189,6 +189,30 @@ async function handleApi(req, res, url) {
     return send(res, 200, { token, user: publicUser(found) });
   }
 
+  if (url.pathname.startsWith('/api/sync/')) {
+    if (req.method !== 'GET') return send(res, 405, { error: 'Sync API is read-only. Writes require Tee approval gate.' });
+    const keys = String(process.env.TAIG_NOW_SYNC_KEYS || '').split(',').map(x=>x.trim()).filter(Boolean);
+    const presented = String(req.headers['x-api-key'] || '').trim();
+    const ok = keys.length && presented && keys.some(k => k.length===presented.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(presented)));
+    if (!ok) return send(res, 401, { error: 'Valid scoped sync API key required' });
+    const bs = booksSummary(store.books);
+    const pending = store.requests.filter(r=>r.status==='pending');
+    const cal = store.calendar || [];
+    const payloads = {
+      '/api/sync/status': { ok:true, service:'taig-now', version:'0.1.0', persistence:'sqlite', readOnly:true, operator:'Tee', at:new Date().toISOString() },
+      '/api/sync/departments': { departments:['TAIG ITS','TAIG2K','TAIG Promo','The Hive'].map(name=>({name, pendingApprovals:pending.filter(r=>r.business===name).length})) },
+      '/api/sync/approvals': { pending:pending.length, items:pending.map(r=>({id:r.id,title:r.title,business:r.business,status:r.status,version:r.version})) },
+      '/api/sync/aisp': { actors:['OG','TimBA','Tim'], note:'ACI/ACR activity summary; dedicated tables PARTIAL', recentAudit:store.audit.slice(0,20).map(a=>({at:a.at,action:a.action,detail:a.detail})) },
+      '/api/sync/governance': { reference:'NEBULA-GOVERNANCE-BUILD-REFERENCE', flow:'GVCA -> ACI -> ACR', evidence:'PASS/PARTIAL honest', authority:'Tee final; no write/send/spend/deploy via sync API' },
+      '/api/sync/clients': { receivablesCents:bs.receivablesCents, whoOwes:bs.whoOwes.map(x=>({customerName:x.customerName,balanceCents:x.balanceCents,invoiceNumber:x.invoiceNumber,dueAt:x.dueAt})) },
+      '/api/sync/calendar': { trusted:cal.filter(e=>e.status==='trusted').length, candidate:cal.filter(e=>e.status==='candidate').length, upcoming:cal.filter(e=>e.status!=='rejected').slice(0,20).map(e=>({title:e.title,start:e.start,status:e.status,source:e.source})) },
+      '/api/sync/subscriptions': { expenses:store.books.expenses.filter(e=>String(e.category).includes('subscription')).map(e=>({vendor:e.vendor,amountCents:e.amountCents,category:e.category})) },
+      '/api/sync/loops': { note:'Close-to-closing first; dedicated loop table PARTIAL', pendingApprovals:pending.length, calendarCandidates:cal.filter(e=>e.status==='candidate').length },
+      '/api/sync/evidence': { audit:store.audit.slice(0,30).map(a=>({at:a.at,action:a.action,detail:a.detail})) }
+    };
+    if (payloads[url.pathname]) return send(res, 200, payloads[url.pathname]);
+    return send(res, 404, { error:'Sync endpoint not found', endpoints:Object.keys(payloads) });
+  }
   const current = auth(req);
   if (!current) return send(res, 401, { error: 'Sign in required' });
 
