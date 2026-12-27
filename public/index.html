@@ -55,13 +55,29 @@
         <div class="top-actions"><span class="search"><svg class="icon sm"><use href="#i-search"/></svg> Search views, functions…</span><button class="primary" onclick="show('requests')">Open in Tee →</button><button class="bell" onclick="show('notifications')" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg></button><span class="avatar">T</span></div>
       </header>
       <div class="hero"><h1>Good to see you.</h1><p>Your TAIG NOW overview via Tee.</p></div>
-      <div class="vf-tiles">
+      <div class="ops-head"><h3>Operator Command</h3><span>Tee authority · evidence before done</span></div>
+      <div class="ops-grid">
+        <button class="ops-card" onclick="show('requests')"><span class="ops-tag">Approvals</span><strong id="opsApprovals">— waiting</strong><small>Full body, consequence, second gate</small></button>
+        <button class="ops-card" onclick="show('calendar')"><span class="ops-tag">Calendar</span><strong id="opsCalendar">— candidates</strong><small>Outlook trusted · candidates need your call</small></button>
+        <button class="ops-card" onclick="show('books')"><span class="ops-tag">Money</span><strong id="opsMoney">Books</strong><small>Mitchel $70 · subscriptions · who owes</small></button>
+        <button class="ops-card" onclick="show('archive')"><span class="ops-tag">AISP Comms</span><strong>OG · TimBA · Tim</strong><small>ACI / ACR tracking · PASS / PARTIAL honest</small></button>
+        <button class="ops-card" onclick="show('audit')"><span class="ops-tag">Governance</span><strong>GVCA → ACI → ACR</strong><small>Convergence status · audit proof</small></button>
+        <button class="ops-card" onclick="show('requests')"><span class="ops-tag">Loops</span><strong>Close to closing first</strong><small>One move at a time, your order</small></button>
+      </div>
+      <div class="biz-head"><h3>Departments</h3><span>Business first</span></div>
+      <div class="dept-grid">
+        <button class="dept" onclick="show('requests')"><strong>TAIG ITS</strong><small>Clients · retainers · approvals</small></button>
+        <button class="dept" onclick="show('books')"><strong>TAIG2K</strong><small>Builds · software · Books</small></button>
+        <button class="dept" onclick="show('requests')"><strong>TAIG Promo</strong><small>Clients in · customers out</small></button>
+        <button class="dept" onclick="show('notifications')"><strong>The Hive</strong><small>People · THC · refuge</small></button>
+      </div>
+<div class="vf-tiles">
         <button class="tile views-tile" onclick="show('requests')"><svg class="icon lg cyan-ic"><use href="#i-eye"/></svg><strong>Views</strong><small>5 areas to explore</small></button>
         <button class="tile functions-tile" onclick="show('modules')"><svg class="icon lg gold-ic"><use href="#i-gear"/></svg><strong>Functions</strong><small>Some ServiceNow<br>Functions</small></button>
       </div>
       <div class="views-head"><h3><span class="eye-tile"><svg class="icon"><use href="#i-eye"/></svg></span> Views</h3><span>View all</span></div>
       <div class="views-grid">
-        <button class="view-card" onclick="show('archive')"><span class="vc-ic"><svg class="icon lg"><use href="#i-cal"/></svg></span><strong>Calendar</strong><small>View <span class="arr">→</span></small></button>
+        <button class="view-card" onclick="show('calendar')"><span class="vc-ic"><svg class="icon lg"><use href="#i-cal"/></svg></span><strong>Calendar</strong><small>View <span class="arr">→</span></small></button>
         <button class="view-card" onclick="show('modules')"><span class="vc-ic"><svg class="icon lg"><use href="#i-list"/></svg></span><strong>Some of<br>ServiceNow Views</strong><small><span class="arr">→</span></small></button>
         <button class="view-card" onclick="show('requests')"><span class="vc-ic"><svg class="icon lg"><use href="#i-branch"/></svg></span><strong>TAIG ITS</strong><small><span id="itsCount">0 waiting</span> <span class="arr">→</span></small></button>
         <button class="view-card" onclick="show('books')"><span class="vc-ic"><svg class="icon lg"><use href="#i-db"/></svg></span><strong>TAIG2K</strong><small>Per Build Info <span class="arr">→</span></small></button>

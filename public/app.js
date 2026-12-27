@@ -102,7 +102,7 @@ async function load() {
     books.expenses = (await api('/api/modules/taig-books/expenses')).expenses;
   }
   renderBooks();
-  calendarEvents=(await api('/api/calendar')).events; renderCalendar();
+  calendarEvents=(await api('/api/calendar')).events; renderCalendar(); const oa=$('opsApprovals'); if(oa)oa.textContent=`${requests.filter(r=>r.status==='pending').length} waiting`; const oc=$('opsCalendar'); if(oc)oc.textContent=`${calendarEvents.filter(e=>e.status==='candidate').length} candidates · ${calendarEvents.filter(e=>e.status==='trusted').length} trusted`; const om=$('opsMoney'); if(om&&books)om.textContent=`${money(books.summary.receivablesCents)} receivables`;
   renderDetail();
 }
 $('loginBtn').onclick = async () => {
