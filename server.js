@@ -189,6 +189,22 @@ async function handleApi(req, res, url) {
     return send(res, 200, { token, user: publicUser(found) });
   }
 
+  if (url.pathname.startsWith('/api/test-sync/')) {
+    if (req.method !== 'GET') return send(res, 405, { error:'TEST UNSECURED read-only. Secure later gate required for writes.' });
+    const label={test:true,secured:false,warning:'TEST UNSECURED - sanitized summaries only, secure later before real use',at:new Date().toISOString()};
+    const pending=store.requests.filter(r=>r.status==='pending');const cal=store.calendar||[];
+    const payloads={
+      '/api/test-sync/status':{...label,ok:true,service:'taig-now',persistence:'sqlite',readOnly:true},
+      '/api/test-sync/departments':{...label,departments:['TAIG ITS','TAIG2K','TAIG Promo','The Hive']},
+      '/api/test-sync/approvals':{...label,pending:pending.length,byBusiness:Object.fromEntries(['TAIG ITS','TAIG2K','TAIG Promo','The Hive'].map(b=>[b,pending.filter(r=>r.business===b).length]))},
+      '/api/test-sync/calendar':{...label,trusted:cal.filter(e=>e.status==='trusted').length,candidate:cal.filter(e=>e.status==='candidate').length},
+      '/api/test-sync/governance':{...label,flow:'GVCA -> ACI -> ACR',actors:['OG','TimBA','Tim'],authority:'Tee final'},
+      '/api/test-sync/loops':{...label,pendingApprovals:pending.length,calendarCandidates:cal.filter(e=>e.status==='candidate').length,note:'close-to-closing first'},
+      '/api/test-sync/evidence':{...label,auditCount:store.audit.length,recentActions:store.audit.slice(0,10).map(a=>a.action)}
+    };
+    if(payloads[url.pathname])return send(res,200,payloads[url.pathname]);
+    return send(res,404,{...label,error:'test-sync endpoint not found',endpoints:Object.keys(payloads)});
+  }
   if (url.pathname.startsWith('/api/sync/')) {
     if (req.method !== 'GET') return send(res, 405, { error: 'Sync API is read-only. Writes require Tee approval gate.' });
     const keys = String(process.env.TAIG_NOW_SYNC_KEYS || '').split(',').map(x=>x.trim()).filter(Boolean);
