@@ -34,17 +34,12 @@
     <div class="brandline"><svg class="logo"><use href="#i-logo"/></svg><div><strong>TAIG <em>NOW</em></strong></div></div>
     <div class="account"><span class="avatar">T</span><div><strong>Tee</strong><small id="who">TAIG NOW Account</small></div></div>
     <nav>
-      <button data-view="home" class="nav active"><svg class="icon"><use href="#i-home"/></svg>Overview</button>
-      <button data-view="home" class="nav"><svg class="icon"><use href="#i-eye"/></svg>Views</button>
-      <button data-view="modules" class="nav"><svg class="icon"><use href="#i-gear"/></svg>Functions</button>
-      <div class="nav-sep"></div>
-      <button data-view="calendar" class="nav"><svg class="icon"><use href="#i-cal"/></svg>Calendar</button>
-      <button data-view="modules" class="nav"><svg class="icon"><use href="#i-list"/></svg>Some of ServiceNow Views</button>
-      <button data-view="requests" class="nav"><svg class="icon"><use href="#i-branch"/></svg>TAIG ITS</button>
-      <button data-view="books" class="nav"><svg class="icon"><use href="#i-db"/></svg>TAIG2K</button>
-      <button data-view="notifications" class="nav"><svg class="icon"><use href="#i-hex"/></svg>The Hive</button>
+      <button data-view="home" class="nav active">Landing Page</button>
+      <button data-view="its" class="nav">TAIG ITS</button>
+      <button data-view="taig2k" class="nav">TAIG2K</button>
+      <button data-view="calendar" class="nav">Calendar</button>
     </nav>
-    <button class="side-docs" onclick="show('archive')"><svg class="icon"><use href="#i-doc"/></svg><span><strong>View Docs of Builds</strong><small>Diagrams · Readme · Manual</small></span></button>
+    
     <button id="logout" class="ghost">Sign out</button>
   </aside>
   <main>
@@ -52,7 +47,7 @@
       <header class="topbar">
         <div class="phone-brand"><svg class="logo small"><use href="#i-logo"/></svg><div><strong>TEE</strong><small>Your starting point</small></div></div>
         <div class="desk-title"><h2>Tee</h2><p>TAIG NOW · Tee Account</p></div>
-        <div class="top-actions"><span class="search"><svg class="icon sm"><use href="#i-search"/></svg> Search views, functions…</span><button class="primary" onclick="show('requests')">Open in Tee →</button><button class="bell" onclick="show('notifications')" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg></button><span class="avatar">T</span></div>
+        <div class="top-actions"><span class="avatar">T</span></div>
       </header>
       <div class="hero"><h1>Good to see you.</h1><p>Your TAIG NOW overview via Tee.</p></div>
       <div class="ops-head"><h3>Landing Page</h3><span>Entry Points · Tee authority</span></div>
@@ -60,89 +55,29 @@
         <button class="door" onclick="show('its')"><strong>TAIG ITS</strong><small>Clients · Loops · Related PIOs</small></button>
         <button class="door" onclick="show('taig2k')"><strong>TAIG2K</strong><small>Per build info · Build status board</small></button>
       </div>
-      <p class="note">Open decisions (not in sketch, Tee to call): Promo + Hive doors · Approvals home — Tim pick: landing top, shown below.</p>
-      <article class="card landing-card"><h3>Approvals waiting <span id="opsApprovals"></span></h3><div id="landingApprovals" class="list"></div></article>
+      
+      
       <article class="card landing-card"><h3>Calendar</h3><p class="meta" id="opsCalendar"></p><div id="landingCalendar" class="list"></div><button class="rowlink" onclick="show('calendar')"><span>Open full calendar</span><span class="arr">→</span></button></article>
       <article class="card landing-card"><h3>Email summary by dept / personal</h3><div id="landingEmail" class="list"></div></article>
       <article class="card landing-card"><h3>Latest dept updates</h3><div id="landingUpdates" class="list"></div></article>
-      <article class="card landing-card"><h3>Money</h3><p><strong id="opsMoney">Books</strong> · Mitchel $70 · subscriptions · who owes</p><button class="rowlink" onclick="show('books')"><span>Open TAIG Books</span><span class="arr">→</span></button></article>
-<div class="vf-tiles">
-        <button class="tile views-tile" onclick="show('requests')"><svg class="icon lg cyan-ic"><use href="#i-eye"/></svg><strong>Views</strong><small>5 areas to explore</small></button>
-        <button class="tile functions-tile" onclick="show('modules')"><svg class="icon lg gold-ic"><use href="#i-gear"/></svg><strong>Functions</strong><small>Some ServiceNow<br>Functions</small></button>
-      </div>
-      <div class="views-head"><h3><span class="eye-tile"><svg class="icon"><use href="#i-eye"/></svg></span> Views</h3><span>View all</span></div>
-      <div class="views-grid">
-        <button class="view-card" onclick="show('calendar')"><span class="vc-ic"><svg class="icon lg"><use href="#i-cal"/></svg></span><strong>Calendar</strong><small>View <span class="arr">→</span></small></button>
-        <button class="view-card" onclick="show('modules')"><span class="vc-ic"><svg class="icon lg"><use href="#i-list"/></svg></span><strong>Some of<br>ServiceNow Views</strong><small><span class="arr">→</span></small></button>
-        <button class="view-card" onclick="show('requests')"><span class="vc-ic"><svg class="icon lg"><use href="#i-branch"/></svg></span><strong>TAIG ITS</strong><small><span id="itsCount">0 waiting</span> <span class="arr">→</span></small></button>
-        <button class="view-card" onclick="show('books')"><span class="vc-ic"><svg class="icon lg"><use href="#i-db"/></svg></span><strong>TAIG2K</strong><small>Per Build Info <span class="arr">→</span></small></button>
-        <button class="view-card" onclick="show('notifications')"><span class="vc-ic"><svg class="icon lg"><use href="#i-hex"/></svg></span><strong>The Hive</strong><small>View THC Content Here <span class="arr">→</span></small></button>
-      </div>
-      <div class="home-cols">
-        <article class="card functions-card"><h3><span class="tile-ic gold"><svg class="icon"><use href="#i-gear"/></svg></span> Functions</h3>
-          <button class="rowlink" onclick="show('modules')"><span>Some ServiceNow Functions</span><span class="arr">→</span></button>
-          <button class="rowlink" onclick="show('new')"><span>New approval request</span><span class="arr">→</span></button>
-          <button class="rowlink" onclick="show('books')"><span>TAIG Books · 1.1</span><span class="arr">→</span></button>
-        </article>
-        <article class="quick"><h3>Quick Access</h3>
-          <button onclick="show('requests')"><span><svg class="icon sm"><use href="#i-mail"/></svg> Emails Relevant to TAIG ITS Reads</span><span class="arr">→</span></button>
-          <button onclick="show('archive')"><span><svg class="icon sm"><use href="#i-db"/></svg> Per Build Info</span><span class="arr">→</span></button>
-          <button onclick="show('notifications')"><span><svg class="icon sm"><use href="#i-hex"/></svg> View THC Content Here</span><span class="arr">→</span></button>
-        </article>
-      </div>
-      <div class="biz-head"><h3>Business areas</h3><span>See all</span></div>
-      <div class="biz-rows">
-        <button class="biz-row" onclick="show('requests')"><span class="vc-ic"><svg class="icon"><use href="#i-branch"/></svg></span><span class="biz-text"><strong>TAIG ITS</strong><small>Emails Relevant to TAIG ITS Reads</small></span><span class="chev">›</span></button>
-        <button class="biz-row" onclick="show('books')"><span class="vc-ic"><svg class="icon"><use href="#i-db"/></svg></span><span class="biz-text"><strong>TAIG2K</strong><small>Per Build Info</small></span><span class="chev">›</span></button>
-        <button class="biz-row" onclick="show('notifications')"><span class="vc-ic"><svg class="icon"><use href="#i-hex"/></svg></span><span class="biz-text"><strong>The Hive</strong><small>View THC Content Here</small></span><span class="chev">›</span></button>
-      </div>
-      <div class="mini-tiles">
-        <button class="mini" onclick="show('calendar')"><svg class="icon cyan-ic"><use href="#i-cal"/></svg> Calendar <span class="chev">›</span></button>
-        <button class="mini" onclick="show('modules')"><svg class="icon cyan-ic"><use href="#i-list"/></svg> Some of<br>ServiceNow Views <span class="chev">›</span></button>
-      </div>
-      <button class="docs-bar" onclick="show('archive')"><span class="docs-ic"><svg class="icon"><use href="#i-doc"/></svg></span><span class="biz-text"><strong>View Docs of Builds</strong><small>Diagrams · Readme<span class="docs-extra"> · Instructions and Manual · Marketing and Promotional Info</span></small></span><span class="chev">›</span></button>
-      <div class="chips"><span class="gold-chip"><svg class="icon sm"><use href="#i-doc"/></svg> Instructions and Manual</span><span class="gold-chip"><svg class="icon sm"><use href="#i-mega"/></svg> Marketing and Promotional Info</span><span><svg class="icon sm"><use href="#i-grid"/></svg> Diagrams</span><span><svg class="icon sm"><use href="#i-doc"/></svg> Readme</span></div>
-      <p class="note"><svg class="icon sm cyan-ic"><use href="#i-info"/></svg> Everything in Tee starts with Views and Functions.</p>
-      <h3 class="waiting-head">Waiting on Tee</h3>
-      <div id="homeRequests" class="list"></div>
-    </section>
+      
+</section>
     <section data-panel="its" class="panel"><p class="eyebrow">Entry Point · TAIG ITS</p><h2>TAIG ITS</h2>
-      <div class="door-grid"><button class="door" onclick="show('books')"><strong>Clients</strong><small>Who owes · Mitchel $70</small></button>
+      <div class="door-grid"><button class="door" onclick="show('its')"><strong>Clients</strong><small>Client content</small></button>
       <button class="door" onclick="show('requests')"><strong>Loops</strong><small>Close to closing first</small></button>
-      <button class="door" onclick="show('archive')"><strong>Related PIOs</strong><small>Archive / records</small></button></div>
+      <button class="door" onclick="show('requests')"><strong>Related PIOs</strong><small>Archive / records</small></button></div>
       <article class="card landing-card"><h3>Content</h3><div id="itsContent" class="list"></div></article></section>
     <section data-panel="taig2k" class="panel"><p class="eyebrow">Entry Point · TAIG2K</p><h2>TAIG2K</h2>
       <article class="card landing-card"><h3>Per build info</h3><p><a href="https://github.com/the-ai-guy-2k/taig_now" target="_blank" rel="noopener">GitHub repo: the-ai-guy-2k/taig_now</a></p><p>Marketing and tech doc: GVCA-ACICE + docs/ in repo (manager, app-owner, operator, client, devops, security).</p></article>
       <article class="card landing-card"><h3>Build status board</h3><div id="buildBoard" class="list"></div></article></section>
-<section data-panel="requests" class="panel"><p class="eyebrow">Views · Requests</p><h2>Requests</h2><div class="split"><div id="requestList" class="list"></div><article id="detail" class="card detail">Select a request.</article></div></section>
-    <section data-panel="new" class="panel"><p class="eyebrow">Functions · Approval</p><h2>New email approval request</h2><form id="newForm" class="card form">
-      <label>Business<select id="business"><option>TAIG ITS</option><option>TAIG2K</option><option>The Hive</option></select></label>
-      <label>Title<input id="title" required placeholder="Approve follow-up email"></label>
-      <label>Recipient<input id="recipient" required placeholder="client@example.com"></label>
-      <label>Subject<input id="subject" required></label>
-      <label>Full exact email body<textarea id="body" rows="10" required></textarea></label>
-      <button class="primary">Submit for approval</button><p id="newStatus"></p></form></section>
-    <section data-panel="modules" class="panel"><p class="eyebrow">TAIG NOW umbrella</p><h2>Modules</h2>
-      <div class="chips panel-links"><button onclick="show('requests')">Requests</button><button onclick="show('new')">New Request</button><button onclick="show('books')">TAIG Books</button><button onclick="show('notifications')">Alerts</button><button onclick="show('audit')">Audit proof</button></div>
-      <div id="moduleList" class="grid"></div><article class="card"><h3>Scheduler stub</h3><div id="schedulerStub">Loading planned jobs…</div></article></section>
-    <section data-panel="books" class="panel"><p class="eyebrow">Version 1.1 · demo data</p><h2>TAIG Books</h2>
-      <div id="booksSummary" class="grid"></div>
-      <div class="split"><article class="card"><h3>Who owes money</h3><div id="whoOwes" class="list"></div></article>
-      <article class="card"><h3>Bills / payments coming</h3><div id="upcomingBills" class="list"></div></article></div>
-      <article class="card section-gap"><h3>Profit per job</h3><div id="profitJobs" class="list"></div></article>
-      <div class="split section-gap"><article class="card"><h3>Invoices</h3><div id="booksInvoices" class="list"></div></article>
-      <article class="card"><h3>Payments &amp; expenses</h3><div id="booksMoney" class="list"></div></article></div>
-    </section>
-    <section data-panel="calendar" class="panel"><p class="eyebrow">Views · Calendar</p><h2>Calendar</h2><p class="meta" id="calendarCounts">Loading…</p><article id="calendarDetail" class="card detail hidden"></article><div id="calendarList" class="list section-gap"></div></section>
-    <section data-panel="archive" class="panel"><p class="eyebrow">Views · Archive</p><h2>Archive</h2><input id="search" placeholder="Search title, recipient, subject, body, status"><div id="archiveList" class="list section-gap"></div></section>
-    <section data-panel="notifications" class="panel"><p class="eyebrow">Views · Alerts</p><h2>Notifications</h2><div id="notes" class="list"></div></section>
-    <section data-panel="audit" class="panel"><p class="eyebrow">Functions · Proof</p><h2>Audit proof</h2><div id="auditList" class="list"></div></section>
-  </main>
+<section data-panel="requests" class="panel"><p class="eyebrow">TAIG ITS · Loops</p><h2>Loops</h2><div class="split"><div id="requestList" class="list"></div><article id="detail" class="card detail">Select a request.</article></div></section>
+                <section data-panel="calendar" class="panel"><p class="eyebrow">Views · Calendar</p><h2>Calendar</h2><p class="meta" id="calendarCounts">Loading…</p><article id="calendarDetail" class="card detail hidden"></article><div id="calendarList" class="list section-gap"></div></section>
+              </main>
   <nav class="tabs">
-    <button data-view="home" class="nav active"><svg class="icon"><use href="#i-eye"/></svg>Views</button>
-    <button data-view="modules" class="nav"><svg class="icon"><use href="#i-gear"/></svg>Functions</button>
-    <button data-view="calendar" class="nav"><svg class="icon"><use href="#i-cal"/></svg>Calendar</button>
-    <button data-view="books" class="nav"><svg class="icon"><use href="#i-building"/></svg>Businesses</button>
+    <button data-view="home" class="nav active">Landing</button>
+    <button data-view="its" class="nav">TAIG ITS</button>
+    <button data-view="taig2k" class="nav">TAIG2K</button>
+    <button data-view="calendar" class="nav">Calendar</button>
   </nav>
 </div>
 <script src="app.js"></script></body></html>

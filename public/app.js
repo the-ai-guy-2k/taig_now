@@ -36,11 +36,11 @@ window.decide = async decision => {
   selected = data.request; await load();
 };
 const money = cents => `$${(Number(cents || 0) / 100).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-function renderModules() {
+function renderModules() { if(!$('moduleList'))return;
   $('moduleList').innerHTML = modules.map(m => `<article class="card biz"><span>${esc(m.kind)}</span><strong>${esc(m.name)}</strong><p class="module-status">${esc(m.status.replaceAll('-', ' '))}</p><p>${esc(m.description)}</p>${m.id === 'taig-books' ? '<button onclick="show(\'books\')">Open TAIG Books</button>' : ''}</article>`).join('');
 }
 function renderBooks() {
-  if (!books) return;
+  if (!books || !$('booksSummary')) return;
   const s = books.summary;
   $('booksSummary').innerHTML = [
     ['Receivables', s.receivablesCents, 'Who owes Tee money'],
@@ -84,16 +84,16 @@ async function load() {
   if (selected) selected = requests.find(r => r.id === selected.id) || selected;
   $('requestList').innerHTML = requests.map(requestCard).join('') || '<p>No requests.</p>';
   $('homeRequests').innerHTML = requests.filter(r => r.status === 'pending').map(requestCard).join('') || '<div class="card">Nothing waiting.</div>';
-  $('itsCount').textContent = `${requests.filter(r => r.business === 'TAIG ITS' && r.status === 'pending').length} waiting`;
-  $('archiveList').innerHTML = requests.map(requestCard).join('');
+  const _ic=$('itsCount'); if(_ic)_ic.textContent = `${requests.filter(r => r.business === 'TAIG ITS' && r.status === 'pending').length} waiting`;
+  const _al=$('archiveList'); if(_al)_al.innerHTML = requests.map(requestCard).join('');
   const notes = (await api('/api/notifications')).notifications;
-  $('notes').innerHTML = notes.map(n => `<div class="item"><strong>${esc(n.message)}</strong><br><small>${new Date(n.at).toLocaleString()}</small></div>`).join('') || '<p>No notifications.</p>';
+  const _n=$('notes'); if(_n)_n.innerHTML = notes.map(n => `<div class="item"><strong>${esc(n.message)}</strong><br><small>${new Date(n.at).toLocaleString()}</small></div>`).join('') || '<p>No notifications.</p>';
   const audit = (await api('/api/audit')).audit;
-  $('auditList').innerHTML = audit.map(a => `<div class="item"><strong>${esc(a.action)}</strong><p>${esc(a.detail)}</p><small>${new Date(a.at).toLocaleString()}</small></div>`).join('');
+  const _au=$('auditList'); if(_au)_au.innerHTML = audit.map(a => `<div class="item"><strong>${esc(a.action)}</strong><p>${esc(a.detail)}</p><small>${new Date(a.at).toLocaleString()}</small></div>`).join('');
   modules = (await api('/api/modules')).modules;
   renderModules();
   const scheduler = (await api('/api/modules/scheduler/summary')).scheduler;
-  $('schedulerStub').innerHTML = `<p>${esc(scheduler.note)}</p>` + scheduler.planned.map(j => `<div class="item"><strong>${esc(j.title)}</strong><small>${esc(j.status)}</small></div>`).join('');
+  const _ss=$('schedulerStub'); if(_ss)_ss.innerHTML = `<p>${esc(scheduler.note)}</p>` + scheduler.planned.map(j => `<div class="item"><strong>${esc(j.title)}</strong><small>${esc(j.status)}</small></div>`).join('');
   const summary = (await api('/api/modules/taig-books/summary')).summary;
   books = { summary };
   if (!summary.limited) {
@@ -119,13 +119,13 @@ $('loginBtn').onclick = async () => {
   } catch (e) { $('loginError').textContent = e.message; }
 };
 $('logout').onclick = () => { localStorage.removeItem('taigNowToken'); location.reload(); };
-$('newForm').onsubmit = async e => {
+const _nf=$('newForm'); if(_nf)_nf.onsubmit = async e => {
   e.preventDefault();
   const data = await api('/api/requests', { method: 'POST', body: JSON.stringify({ business: $('business').value, title: $('title').value, recipient: $('recipient').value, subject: $('subject').value, body: $('body').value }) });
   selected = data.request; $('newStatus').textContent = 'Submitted for approval.'; await load(); show('requests');
 };
-$('search').oninput = async () => {
+const _search=$('search'); if(_search)_search.oninput = async () => {
   const rows = (await api(`/api/requests?q=${encodeURIComponent($('search').value)}`)).requests;
-  $('archiveList').innerHTML = rows.map(requestCard).join('') || '<p>No archive matches.</p>';
+  const _al=$('archiveList'); if(_al)_al.innerHTML = rows.map(requestCard).join('') || '<p>No archive matches.</p>';
 };
 if (token) api('/api/me').then(async data => { me = data.user; $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('who').textContent = `${me.name} · ${me.role}`; await load(); }).catch(() => localStorage.removeItem('taigNowToken'));
