@@ -147,3 +147,8 @@ h2{font-size:30px;margin:4px 0 18px;color:var(--navy)}
 .ops-card,.dept{background:#fff;border:1px solid #d7e3ee;border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:#17324a;box-shadow:0 2px 10px rgba(23,50,74,.06)}
 .ops-card strong,.dept strong{display:block;margin:6px 0 4px;font-size:1rem}.ops-card small,.dept small{color:#5b7186;line-height:1.35}
 .ops-tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0e7c9c}
+
+.door-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.door{background:linear-gradient(135deg,#17324a,#0e7c9c);color:#fff;border:0;border-radius:18px;padding:18px;text-align:left;cursor:pointer;box-shadow:0 4px 16px rgba(23,50,74,.18)}
+.door strong{display:block;font-size:1.25rem;margin-bottom:5px}.door small{color:#d7eef7}
+.landing-card{margin-bottom:14px}

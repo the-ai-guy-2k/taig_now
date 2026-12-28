@@ -102,7 +102,13 @@ async function load() {
     books.expenses = (await api('/api/modules/taig-books/expenses')).expenses;
   }
   renderBooks();
-  calendarEvents=(await api('/api/calendar')).events; renderCalendar(); const oa=$('opsApprovals'); if(oa)oa.textContent=`${requests.filter(r=>r.status==='pending').length} waiting`; const oc=$('opsCalendar'); if(oc)oc.textContent=`${calendarEvents.filter(e=>e.status==='candidate').length} candidates · ${calendarEvents.filter(e=>e.status==='trusted').length} trusted`; const om=$('opsMoney'); if(om&&books)om.textContent=`${money(books.summary.receivablesCents)} receivables`;
+  calendarEvents=(await api('/api/calendar')).events; renderCalendar(); const oa=$('opsApprovals'); if(oa)oa.textContent=`${requests.filter(r=>r.status==='pending').length} waiting`; const oc=$('opsCalendar'); if(oc)oc.textContent=`${calendarEvents.filter(e=>e.status==='candidate').length} candidates · ${calendarEvents.filter(e=>e.status==='trusted').length} trusted`; const la=$('landingApprovals'); if(la)la.innerHTML=requests.filter(r=>r.status==='pending').map(requestCard).join('')||'<p>Nothing waiting.</p>';
+  const lc=$('landingCalendar'); if(lc)lc.innerHTML=calendarEvents.filter(e=>e.status!=='rejected').slice(0,5).map(e=>`<div class="item"><strong>${esc(e.title)}</strong><p>${esc(e.allDay?e.start.slice(0,10):new Date(e.start).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET')} · ${esc(e.source)} · ${esc(e.status)}</p><small>Expand in Calendar for details</small></div>`).join('');
+  const le=$('landingEmail'); if(le)le.innerHTML=['TAIG ITS','TAIG2K','TAIG Promo','The Hive','Personal'].map(d=>`<div class="item"><strong>${d}</strong><p>${requests.filter(r=>r.business===d&&r.status==='pending').length} approval email(s) waiting · profile summary PARTIAL</p></div>`).join('');
+  const lu=$('landingUpdates'); if(lu)lu.innerHTML=requests.slice(0,5).map(r=>`<div class="item"><strong>${esc(r.business)} · ${esc(r.title)}</strong><small>${esc(r.status)}</small></div>`).join('');
+  const ic=$('itsContent'); if(ic)ic.innerHTML=requests.filter(r=>r.business==='TAIG ITS').map(requestCard).join('')||'<p>No ITS content.</p>';
+  const bb=$('buildBoard'); if(bb)bb.innerHTML=modules.map(m=>`<div class="item"><strong>${esc(m.name)}</strong><small>${esc(m.status)} · ${esc(m.description)}</small></div>`).join('');
+  const om=$('opsMoney'); if(om&&books)om.textContent=`${money(books.summary.receivablesCents)} receivables`;
   renderDetail();
 }
 $('loginBtn').onclick = async () => {

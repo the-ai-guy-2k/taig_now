@@ -55,22 +55,17 @@
         <div class="top-actions"><span class="search"><svg class="icon sm"><use href="#i-search"/></svg> Search views, functions…</span><button class="primary" onclick="show('requests')">Open in Tee →</button><button class="bell" onclick="show('notifications')" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg></button><span class="avatar">T</span></div>
       </header>
       <div class="hero"><h1>Good to see you.</h1><p>Your TAIG NOW overview via Tee.</p></div>
-      <div class="ops-head"><h3>Operator Command</h3><span>Tee authority · evidence before done</span></div>
-      <div class="ops-grid">
-        <button class="ops-card" onclick="show('requests')"><span class="ops-tag">Approvals</span><strong id="opsApprovals">— waiting</strong><small>Full body, consequence, second gate</small></button>
-        <button class="ops-card" onclick="show('calendar')"><span class="ops-tag">Calendar</span><strong id="opsCalendar">— candidates</strong><small>Outlook trusted · candidates need your call</small></button>
-        <button class="ops-card" onclick="show('books')"><span class="ops-tag">Money</span><strong id="opsMoney">Books</strong><small>Mitchel $70 · subscriptions · who owes</small></button>
-        <button class="ops-card" onclick="show('archive')"><span class="ops-tag">AISP Comms</span><strong>OG · TimBA · Tim</strong><small>ACI / ACR tracking · PASS / PARTIAL honest</small></button>
-        <button class="ops-card" onclick="show('audit')"><span class="ops-tag">Governance</span><strong>GVCA → ACI → ACR</strong><small>Convergence status · audit proof</small></button>
-        <button class="ops-card" onclick="show('requests')"><span class="ops-tag">Loops</span><strong>Close to closing first</strong><small>One move at a time, your order</small></button>
+      <div class="ops-head"><h3>Landing Page</h3><span>Entry Points · Tee authority</span></div>
+      <div class="door-grid">
+        <button class="door" onclick="show('its')"><strong>TAIG ITS</strong><small>Clients · Loops · Related PIOs</small></button>
+        <button class="door" onclick="show('taig2k')"><strong>TAIG2K</strong><small>Per build info · Build status board</small></button>
       </div>
-      <div class="biz-head"><h3>Departments</h3><span>Business first</span></div>
-      <div class="dept-grid">
-        <button class="dept" onclick="show('requests')"><strong>TAIG ITS</strong><small>Clients · retainers · approvals</small></button>
-        <button class="dept" onclick="show('books')"><strong>TAIG2K</strong><small>Builds · software · Books</small></button>
-        <button class="dept" onclick="show('requests')"><strong>TAIG Promo</strong><small>Clients in · customers out</small></button>
-        <button class="dept" onclick="show('notifications')"><strong>The Hive</strong><small>People · THC · refuge</small></button>
-      </div>
+      <p class="note">Open decisions (not in sketch, Tee to call): Promo + Hive doors · Approvals home — Tim pick: landing top, shown below.</p>
+      <article class="card landing-card"><h3>Approvals waiting <span id="opsApprovals"></span></h3><div id="landingApprovals" class="list"></div></article>
+      <article class="card landing-card"><h3>Calendar</h3><p class="meta" id="opsCalendar"></p><div id="landingCalendar" class="list"></div><button class="rowlink" onclick="show('calendar')"><span>Open full calendar</span><span class="arr">→</span></button></article>
+      <article class="card landing-card"><h3>Email summary by dept / personal</h3><div id="landingEmail" class="list"></div></article>
+      <article class="card landing-card"><h3>Latest dept updates</h3><div id="landingUpdates" class="list"></div></article>
+      <article class="card landing-card"><h3>Money</h3><p><strong id="opsMoney">Books</strong> · Mitchel $70 · subscriptions · who owes</p><button class="rowlink" onclick="show('books')"><span>Open TAIG Books</span><span class="arr">→</span></button></article>
 <div class="vf-tiles">
         <button class="tile views-tile" onclick="show('requests')"><svg class="icon lg cyan-ic"><use href="#i-eye"/></svg><strong>Views</strong><small>5 areas to explore</small></button>
         <button class="tile functions-tile" onclick="show('modules')"><svg class="icon lg gold-ic"><use href="#i-gear"/></svg><strong>Functions</strong><small>Some ServiceNow<br>Functions</small></button>
@@ -111,7 +106,15 @@
       <h3 class="waiting-head">Waiting on Tee</h3>
       <div id="homeRequests" class="list"></div>
     </section>
-    <section data-panel="requests" class="panel"><p class="eyebrow">Views · Requests</p><h2>Requests</h2><div class="split"><div id="requestList" class="list"></div><article id="detail" class="card detail">Select a request.</article></div></section>
+    <section data-panel="its" class="panel"><p class="eyebrow">Entry Point · TAIG ITS</p><h2>TAIG ITS</h2>
+      <div class="door-grid"><button class="door" onclick="show('books')"><strong>Clients</strong><small>Who owes · Mitchel $70</small></button>
+      <button class="door" onclick="show('requests')"><strong>Loops</strong><small>Close to closing first</small></button>
+      <button class="door" onclick="show('archive')"><strong>Related PIOs</strong><small>Archive / records</small></button></div>
+      <article class="card landing-card"><h3>Content</h3><div id="itsContent" class="list"></div></article></section>
+    <section data-panel="taig2k" class="panel"><p class="eyebrow">Entry Point · TAIG2K</p><h2>TAIG2K</h2>
+      <article class="card landing-card"><h3>Per build info</h3><p><a href="https://github.com/the-ai-guy-2k/taig_now" target="_blank" rel="noopener">GitHub repo: the-ai-guy-2k/taig_now</a></p><p>Marketing and tech doc: GVCA-ACICE + docs/ in repo (manager, app-owner, operator, client, devops, security).</p></article>
+      <article class="card landing-card"><h3>Build status board</h3><div id="buildBoard" class="list"></div></article></section>
+<section data-panel="requests" class="panel"><p class="eyebrow">Views · Requests</p><h2>Requests</h2><div class="split"><div id="requestList" class="list"></div><article id="detail" class="card detail">Select a request.</article></div></section>
     <section data-panel="new" class="panel"><p class="eyebrow">Functions · Approval</p><h2>New email approval request</h2><form id="newForm" class="card form">
       <label>Business<select id="business"><option>TAIG ITS</option><option>TAIG2K</option><option>The Hive</option></select></label>
       <label>Title<input id="title" required placeholder="Approve follow-up email"></label>
