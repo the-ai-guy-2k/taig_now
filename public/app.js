@@ -83,7 +83,7 @@ async function load() {
   requests = (await api('/api/requests')).requests;
   if (selected) selected = requests.find(r => r.id === selected.id) || selected;
   $('requestList').innerHTML = requests.map(requestCard).join('') || '<p>No requests.</p>';
-  $('homeRequests').innerHTML = requests.filter(r => r.status === 'pending').map(requestCard).join('') || '<div class="card">Nothing waiting.</div>';
+  const _hr=$('homeRequests'); if(_hr)_hr.innerHTML = requests.filter(r => r.status === 'pending').map(requestCard).join('') || '<div class="card">Nothing waiting.</div>';
   const _ic=$('itsCount'); if(_ic)_ic.textContent = `${requests.filter(r => r.business === 'TAIG ITS' && r.status === 'pending').length} waiting`;
   const _al=$('archiveList'); if(_al)_al.innerHTML = requests.map(requestCard).join('');
   const notes = (await api('/api/notifications')).notifications;
