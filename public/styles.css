@@ -152,3 +152,9 @@ h2{font-size:30px;margin:4px 0 18px;color:var(--navy)}
 .door{background:linear-gradient(135deg,#17324a,#0e7c9c);color:#fff;border:0;border-radius:18px;padding:18px;text-align:left;cursor:pointer;box-shadow:0 4px 16px rgba(23,50,74,.18)}
 .door strong{display:block;font-size:1.25rem;margin-bottom:5px}.door small{color:#d7eef7}
 .landing-card{margin-bottom:14px}
+
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kcol{background:#eef4f8;border-radius:16px;padding:12px}.loop-counts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.loop-counts span{background:#17324a;color:#fff;border-radius:999px;padding:6px 12px}
+.loop-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(23,50,74,.08)}
+.stale{color:#b42318;font-weight:700}

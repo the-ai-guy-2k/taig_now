@@ -129,3 +129,20 @@ const _search=$('search'); if(_search)_search.oninput = async () => {
   const _al=$('archiveList'); if(_al)_al.innerHTML = rows.map(requestCard).join('') || '<p>No archive matches.</p>';
 };
 if (token) api('/api/me').then(async data => { me = data.user; $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('who').textContent = `${me.name} · ${me.role}`; await load(); }).catch(() => localStorage.removeItem('taigNowToken'));
+
+// Loop Kanban (Tee Option 1) — real close loops, honest stale counts
+let loops=[
+ {id:'clerge-reply',name:'Clerge reply',col:'close',status:'waiting reply',age:22,next:'Send/confirm reply',owner:'Tee',rel:'Clerge'},
+ {id:'mo-site',name:'Mo site link',col:'close',status:'ready to share',age:18,next:'Send site link',owner:'Tee',rel:'Mo'},
+ {id:'clerge-card',name:'Clerge card pick',col:'close',status:'awaiting pick',age:16,next:'Get card pick',owner:'Clerge',rel:'Clerge'},
+ {id:'musty-pres',name:'Musty presentation send approval',col:'close',status:'awaiting Tee approval',age:15,next:'Tee approve send',owner:'Tee',rel:'Musty'},
+];
+function renderLoops(){const q=($('loopSearch')?.value||'').toLowerCase();
+ $('loopCounts').innerHTML=['close','untouched','touched'].map(c=>`<span>${c}: ${loops.filter(l=>l.col===c).length}</span>`).join('')+'<span>snapshot Dec 6 stale</span>';
+ for(const c of ['close','untouched','touched']){const el=$('col-'+c);if(el)el.innerHTML=loops.filter(l=>l.col===c&&l.name.toLowerCase().includes(q)).map(l=>`<article class="loop-card"><button class="cal-head" onclick="document.getElementById('loop-${l.id}').classList.toggle('hidden')"><strong>${esc(l.name)}</strong><small>${esc(l.status)} · ${l.age}d ${l.age>14?'<span class=stale>stale >14d</span>':''}</small></button><div id="loop-${l.id}" class="hidden"><p>Next: ${esc(l.next)}<br>Owner: ${esc(l.owner)}<br>Related: ${esc(l.rel)}</p><button onclick="loopAct('${l.id}','touch')">Touch</button> <button onclick="loopAct('${l.id}','close')">Close</button> <button onclick="loopAct('${l.id}','snooze')">Snooze</button></div></article>`).join('')||'<p>None listed — not invented.</p>';}}
+window.loopAct=(id,act)=>{const l=loops.find(x=>x.id===id);if(act==='close'&&!confirm('Close loop: '+l.name+'? Tee confirm required.'))return;
+ if(act==='touch'){l.col='touched';l.age=0;l.status='touched today';}
+ if(act==='close'){loops=loops.filter(x=>x.id!==id);}
+ if(act==='snooze'){l.status='snoozed';}
+ renderLoops();};
+const _ls=$('loopSearch');if(_ls)_ls.oninput=renderLoops;renderLoops();
