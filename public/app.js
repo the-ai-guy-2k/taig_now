@@ -146,3 +146,6 @@ window.loopAct=(id,act)=>{const l=loops.find(x=>x.id===id);if(act==='close'&&!co
  if(act==='snooze'){l.status='snoozed';}
  renderLoops();};
 const _ls=$('loopSearch');if(_ls)_ls.oninput=renderLoops;renderLoops();
+
+// Standing Tee Dec 29: latest-info auto-update, no approval ask
+setInterval(()=>{if(token)load().catch(()=>{});},60000);
