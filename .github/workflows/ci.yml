@@ -1,0 +1,117 @@
+name: TAIG NOW CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feature/**"]
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: "Manual deploy target"
+        required: true
+        default: "none"
+        type: choice
+        options: [none, staging, production]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taig-now-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Install, lint, security, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --package-lock-only --ignore-scripts; npm ci || true; fi
+      - name: Lint
+        run: npm run lint
+      - name: Security checks
+        run: npm run security
+      - name: Test
+        run: npm test
+      - name: Build artifact
+        run: npm run build
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: taig-now-${{ github.sha }}
+          path: dist/taig-now.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  staging:
+    name: Staging deploy (gated)
+    needs: verify
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.deploy_target == 'staging') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.TAIG_NOW_STAGING_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ vars.TAIG_NOW_STAGING_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: taig-now-${{ github.sha }}
+          path: dist
+      - name: Deploy staging
+        env:
+          TAIG_NOW_STAGING_HOST: ${{ secrets.TAIG_NOW_STAGING_HOST }}
+          TAIG_NOW_STAGING_USER: ${{ secrets.TAIG_NOW_STAGING_USER }}
+          TAIG_NOW_STAGING_SSH_KEY: ${{ secrets.TAIG_NOW_STAGING_SSH_KEY }}
+          TAIG_NOW_STAGING_URL: ${{ vars.TAIG_NOW_STAGING_URL }}
+        run: bash scripts/deploy-staging.sh
+      - name: Rollback evidence
+        if: always()
+        run: bash scripts/rollback-evidence.sh staging
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: taig-now-staging-evidence-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  production:
+    name: Production deploy (approval gated)
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_target == 'production' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.TAIG_NOW_PRODUCTION_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: taig-now-${{ github.sha }}
+          path: dist
+      - name: Deploy production
+        env:
+          TAIG_NOW_PRODUCTION_HOST: ${{ secrets.TAIG_NOW_PRODUCTION_HOST }}
+          TAIG_NOW_PRODUCTION_USER: ${{ secrets.TAIG_NOW_PRODUCTION_USER }}
+          TAIG_NOW_PRODUCTION_SSH_KEY: ${{ secrets.TAIG_NOW_PRODUCTION_SSH_KEY }}
+          TAIG_NOW_PRODUCTION_URL: ${{ vars.TAIG_NOW_PRODUCTION_URL }}
+        run: bash scripts/deploy-production.sh
+      - name: Rollback evidence
+        if: always()
+        run: bash scripts/rollback-evidence.sh production
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: taig-now-production-evidence-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90

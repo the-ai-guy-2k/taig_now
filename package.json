@@ -2,12 +2,15 @@
   "name": "taig-now",
   "version": "0.1.0",
   "private": true,
-  "description": "TAIG NOW private operational front desk MVP",
+  "description": "TAIG NOW operational front desk MVP",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/*.test.js",
-    "seed": "node scripts/seed.js"
+    "test": "TAIG_NOW_DB=:memory: node --test test/*.test.js",
+    "seed": "node scripts/seed.js",
+    "lint": "node scripts/lint.js",
+    "security": "node scripts/security-check.js",
+    "build": "bash scripts/build-artifact.sh"
   },
   "engines": {
     "node": ">=20"

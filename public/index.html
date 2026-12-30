@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAIG NOW</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 1.8 20 4.8v6.4c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V4.8Z" fill="#fdf6e0" stroke="#c99a3c" stroke-width="1.6"/><path d="M8.2 8h7.6M12 8v8.4" fill="none" stroke="#a87c22" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><path d="M3.8 6h.01M3.8 12h.01M3.8 18h.01"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="7" r="2.6"/><path d="M6 7.6v8.8M18 9.6c0 4.6-6.4 4.2-9.2 6.6"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol>
+<symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3.5A1.5 1.5 0 0 1 20 10.5V21M2.5 21h19"/><path d="M7.5 7h.01M11 7h.01M7.5 11h.01M11 11h.01M7.5 15h.01M11 15h.01"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3.5l3.5.8L18 20V4.5L6.5 9.7Z"/><path d="M7 15v3.5a2 2 0 0 0 4 0V16"/></symbol>
+</defs></svg>
+<section id="login" class="login card">
+  <div class="brandline"><svg class="logo"><use href="#i-logo"/></svg><div><strong>TAIG <em>NOW</em></strong><small>TEE — YOUR STARTING POINT</small></div></div>
+  <h1>Good to see you.</h1>
+  <p class="sub">Your TAIG NOW overview via Tee. Views and Functions, one calm front desk.</p>
+  <label>Email<input id="email" value="tee@taig.local"></label>
+  <label>Password<input id="password" type="password" value="tee-demo-only"></label>
+  <button id="loginBtn" class="primary wide">Sign in <span>→</span></button><p class="hint">Local staging demo users are documented in README.</p><p id="loginError" class="error"></p>
+</section>
+<div id="app" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brandline"><svg class="logo"><use href="#i-logo"/></svg><div><strong>TAIG <em>NOW</em></strong></div></div>
+    <div class="account"><span class="avatar">T</span><div><strong>Tee</strong><small id="who">TAIG NOW Account</small></div></div>
+    <nav>
+      <button data-view="home" class="nav active">Landing Page</button>
+      <button data-view="its" class="nav">TAIG ITS</button>
+      <button data-view="taig2k" class="nav">TAIG2K</button>
+      <button data-view="calendar" class="nav">Calendar</button>
+    </nav>
+    
+    <button id="logout" class="ghost">Sign out</button>
+  </aside>
+  <main>
+    <section data-panel="home" class="panel active">
+      <header class="topbar">
+        <div class="phone-brand"><svg class="logo small"><use href="#i-logo"/></svg><div><strong>TEE</strong><small>Your starting point</small></div></div>
+        <div class="desk-title"><h2>Tee</h2><p>TAIG NOW · Tee Account</p></div>
+        <div class="top-actions"><span class="avatar">T</span></div>
+      </header>
+      <div class="hero"><h1>Good to see you.</h1><p>Your TAIG NOW overview via Tee.</p></div>
+      <div class="ops-head"><h3>Landing Page</h3><span>Entry Points · Tee authority</span></div>
+      <div class="door-grid">
+        <button class="door" onclick="show('its')"><strong>TAIG ITS</strong><small>Clients · Loops · Related PIOs</small></button>
+        <button class="door" onclick="show('taig2k')"><strong>TAIG2K</strong><small>Per build info · Build status board</small></button>
+      </div>
+      
+      
+      <article class="card landing-card"><h3>Calendar</h3><p class="meta" id="opsCalendar"></p><div id="landingCalendar" class="list"></div><button class="rowlink" onclick="show('calendar')"><span>Open full calendar</span><span class="arr">→</span></button></article>
+      <article class="card landing-card"><h3>Email summary by dept / personal</h3><div id="landingEmail" class="list"></div></article>
+      <article class="card landing-card"><h3>Latest dept updates</h3><p class="meta">Auto-updates with verified info — no approval needed. External send/spend still Tee-gated.</p><div id="landingUpdates" class="list"></div></article>
+      
+</section>
+    <section data-panel="its" class="panel"><p class="eyebrow">Entry Point · TAIG ITS</p><h2>TAIG ITS</h2>
+      <div class="door-grid"><button class="door" onclick="show('its')"><strong>Clients</strong><small>Client content</small></button>
+      <button class="door" onclick="show('loops')"><strong>Loops</strong><small>Close to closing first</small></button>
+      <button class="door" onclick="show('requests')"><strong>Related PIOs</strong><small>Archive / records</small></button></div>
+      <article class="card landing-card"><h3>Content</h3><div id="itsContent" class="list"></div></article></section>
+    <section data-panel="taig2k" class="panel"><p class="eyebrow">Entry Point · TAIG2K · Build Record</p><h2>TAIG2K</h2>
+      <article class="card landing-card sn-record">
+        <div class="sn-head"><div><small>Build Record · BLD-DevOpsPad · Version 1.2</small><h3>DevOpsPad Version 1.2</h3><p>Manifest auto-detect explainer — Engineering + Conversational views. Live auto-detect 7 types: GitHub Actions, Kubernetes, Compose, Docker, DevSecOps, Terraform, CloudFormation.</p></div><span class="status pending">PARTIAL</span></div>
+        <div class="sn-grid">
+          <div><label>Status</label><strong>PARTIAL — live, capability incomplete</strong></div>
+          <div><label>Governance</label><strong>PASS</strong></div>
+          <div><label>Product</label><strong>PARTIAL</strong></div>
+          <div><label>Operator</label><strong>Tee</strong></div>
+          <div><label>Execution AISP</label><strong>Muse</strong></div>
+          <div><label>Auditor</label><strong>TimBA (GPT)</strong></div>
+          <div><label>GVCA</label><strong>Sprint GVCA · Kobe / repo</strong></div>
+          <div><label>ACI / ACR</label><strong>26 / 26 · 100% paired</strong></div>
+          <div><label>Tests</label><strong>28/28</strong></div>
+          <div><label>Repo</label><a href="https://github.com/the-ai-guy-2k/devops_pad_muse_aci" target="_blank" rel="noopener">devops_pad_muse_aci</a></div>
+          <div><label>Live</label><a href="https://taigtsp.duckdns.org/devopspad/" target="_blank" rel="noopener">taigtsp.duckdns.org/devopspad</a></div>
+          <div><label>Evidence</label><a href="https://github.com/the-ai-guy-2k/devops_pad_muse_aci/tree/main/docs/nebula" target="_blank" rel="noopener">ACI/ACR records</a></div>
+        </div>
+        <h4>Approvals / Decisions</h4>
+        <ul><li>Tee only first user · working service first, SaaS later</li><li>Public exposure accepted, auth deferred — risk flagged</li><li>CI/CD rule locked: GitHub Actions, no direct Drippy bypass</li></ul>
+        <h4>Blockers</h4>
+        <ul><li>Automated AI interpretation loop incomplete — deterministic engine now</li><li>Authentication deferred</li><li>CI/CD pipeline incomplete — direct deploy was authorized exception</li><li>Independent production verification pending</li></ul>
+        <h4>Next step</h4>
+        <p><strong>TimBA audit</strong> — Ollama locked, next auth/pipeline.</p>
+        <h4>Related Lists</h4>
+        <div class="sn-related"><span>ACI 001–026</span><span>ACR 001–026</span><span>GVCA</span><span>Tests 28</span><span>Blockers 4</span></div>
+        <h4>Activity</h4>
+        <p class="meta">Dec 30, 2026 · Version 1.2 local AI Ollama locked · ENGINEERING.md detailed · commit ea23e2b auto-detect 7 types · audit 26/26 · Governance PASS · Product PARTIAL</p>
+      </article>
+      <article class="card landing-card"><h3>Per build info</h3><p><a href="https://github.com/the-ai-guy-2k/taig_now" target="_blank" rel="noopener">GitHub repo: the-ai-guy-2k/taig_now</a></p><p>Marketing and tech doc: GVCA-ACICE + docs/ in repo.</p></article>
+      <article class="card landing-card"><h3>Build status board</h3><div id="buildBoard" class="list"></div></article></section>
+<section data-panel="loops" class="panel"><p class="eyebrow">TAIG ITS · Loops</p><h2>Loop Board</h2>
+<p class="meta">Kanban · counts from Dec 6 snapshot — stale, honest PARTIAL, full list not invented. Close items are real known loops.</p>
+<div id="loopCounts" class="loop-counts"></div>
+<input id="loopSearch" placeholder="Search loops">
+<div class="kanban">
+<div class="kcol"><h3>Close to closing</h3><div id="col-close"></div></div>
+<div class="kcol"><h3>Untouched</h3><div id="col-untouched"></div></div>
+<div class="kcol"><h3>Touched</h3><div id="col-touched"></div></div>
+</div></section>
+<section data-panel="requests" class="panel"><p class="eyebrow">TAIG ITS · Loops</p><h2>Loops</h2><div class="split"><div id="requestList" class="list"></div><article id="detail" class="card detail">Select a request.</article></div></section>
+                <section data-panel="calendar" class="panel"><p class="eyebrow">Views · Calendar</p><h2>Calendar</h2><p class="meta" id="calendarCounts">Loading…</p><article id="calendarDetail" class="card detail hidden"></article><div id="calendarList" class="list section-gap"></div></section>
+              </main>
+  <nav class="tabs">
+    <button data-view="home" class="nav active">Landing</button>
+    <button data-view="its" class="nav">TAIG ITS</button>
+    <button data-view="taig2k" class="nav">TAIG2K</button>
+    <button data-view="calendar" class="nav">Calendar</button>
+  </nav>
+</div>
+<script src="app.js"></script></body></html>

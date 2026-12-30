@@ -31,3 +31,19 @@ These are demo credentials for local staging. They are not production credential
 Request, approval, status, archive, notifications, audit.
 
 First sources are seeded through the API. Gmail, Google Drive, and Outlook population come later, after operator approval and scoped-key controls are proven.
+
+## Modules
+TAIG NOW core engine with modules under one umbrella. MVP is TAIG NOW Core 1.0 approvals. Modules are later versions: TAIG Books 1.1 money/jobs spine prototype, Scheduler 1.2 planned stub, CRM 1.3, Inventory / Parts 1.4, Documents / E-sign 1.5, and Marketing Follow-up 1.6 planned. See `docs/modules.md` and `docs/taig-books.md`. Demo Books data is fictional only.
+
+## Version Convention
+TAIG NOW core is Version 1 / 1.0 and is the MVP approval core. Modules are not part of the MVP build; each module added to the core gets the next 1.x version unless Tee changes the order.
+
+| Version | Name | Status |
+|---|---|---|
+| 1.0 | TAIG NOW Core | MVP approval core |
+| 1.1 | TAIG Books | Later-version prototype built for proof, not MVP scope |
+| 1.2 | Scheduler | Planned stub |
+| 1.3 | CRM | Planned |
+| 1.4 | Inventory / Parts | Planned |
+| 1.5 | Documents / E-sign | Planned |
+| 1.6 | Marketing Follow-up | Planned |
